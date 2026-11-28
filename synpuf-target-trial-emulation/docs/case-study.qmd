@@ -1,0 +1,150 @@
+---
+title: "DPP-4 inhibitors versus sulfonylureas in DE-SynPUF"
+subtitle: "A new-user target trial emulation on synthetic Medicare claims, sample 2"
+date: last-modified
+---
+
+This is independent sample work on a public synthetic file. I am not writing it for an employer. It is not a statement from CMS, Nebraska DHHS, UNMC, IEDCR, or any company, and it is not a clinical result.
+
+The cohort uses CMS DE-SynPUF sample 2 for 2008 through 2010, downloaded on 28 November 2026. DE-SynPUF is synthetic. Outcomes and associations in this file are not valid for clinical inference.
+
+The design is the one comparative-effectiveness teams use when a trial is missing: new users, an active comparator, a time zero, and a propensity score. The hazard ratio below is what that design returns on this file. It is not an effect in Medicare patients.
+
+The plan is in the [protocol](protocol.qmd).
+
+## Why this pair
+
+A current diabetes study would often compare an SGLT2 inhibitor with a sulfonylurea. Canagliflozin, the first SGLT2 inhibitor, was approved on 29 March 2013. This file ends in 2010, so that contrast is not in the data. The DPP-4 inhibitors on the US market during 2008 to 2010 were sitagliptin (approved 17 October 2006) and saxagliptin (approved 31 July 2009). Linagliptin and alogliptin came later. The comparator is a second-generation sulfonylurea: glimepiride, glipizide, or glyburide.
+
+Sample 2 is the file. On 28 November 2026 the CMS page for sample 1 linked the 2010 beneficiary summary to the sample 20 zip, and the conventional sample 1 URL for that year returned HTTP 404. Sample 2's links point at sample 2. The URLs, the SHA-256 of each zip, and the RxNav retrieval are in `output/provenance.json`.
+
+## Cohort
+
+A person enters on the first fill of exactly one class between 1 January 2009 and 30 December 2010, with no fill of either class in the prior 180 days. The prior calendar year has to carry the chronic condition diabetes flag. Both that year and the index year need 12 months of Part A, 12 months of Part B, 12 months of Part D, and no HMO months. Age is 65 or older, and the person is alive on the index date. Fixed combinations with metformin stay in the class of the DPP-4 inhibitor or the sulfonylurea. A product that also contains a thiazolidinedione is in neither arm.
+
+NDCs come from RxNav historical product codes for those ingredients, plus metformin and insulin so baseline use can be recorded. The crosswalk is rebuilt by `run.R` and cached under `data/`, which is not committed.
+
+![Cohort attrition](../output/figure-attrition.png)
+
+The flow starts at 43,730 people with any DPP-4 or sulfonylurea fill and ends at 7,582. The last eligibility box combines age, vital status, and a follow-up day, because the separate drops were under 11 people and are not shown on their own. Requiring a beneficiary row in both years removed no one beyond the new-user step: both lines in the table are 34,653.
+
+The analysis set has 186 new DPP-4 inhibitor users and 7,396 new sulfonylurea users.
+
+The DPP-4 arm is small because the class was new and this is one of the 20 samples. That is a property of the file, not a reason to loosen the new-user rule.
+
+## Outcome and follow-up
+
+The outcome is all-cause inpatient hospitalization. A principal diagnosis of heart failure (ICD-9-CM 428) was not used, because the DPP-4 arm had fewer than 11 such events and that count is not shown.
+
+Follow-up is intention to treat. It starts the day after the index fill and ends at the first of the admission, death, the end of the last year with full fee-for-service coverage, or 31 December 2010. Death censors the analysis. An admission on the death date counts. The file stores coverage as month totals, so a person with 12 months is treated as covered on every day of that year.
+
+## Adjustment
+
+The propensity score is a logistic model for initiating a DPP-4 inhibitor. A binary covariate is left out when either arm has fewer than 11 people with the flag or fewer than 11 without it.
+
+The propensity model included age and these binary covariates: Heart failure flag, prior year; Chronic kidney disease flag, prior year; Cancer flag, prior year; COPD flag, prior year; Depression flag, prior year; Ischemic heart disease flag, prior year; Osteoporosis flag, prior year; RA or osteoarthritis flag, prior year; Stroke or TIA flag, prior year; Alzheimer flag, prior year; Female; White race; End-stage renal disease; Inpatient stay in the baseline window; Metformin fill in the baseline window; Thiazolidinedione fill in the baseline window; Insulin fill in the baseline window.
+
+These binary covariates were left out of the propensity model because one arm had fewer than 11 people with the flag or fewer than 11 without it: Heart failure on an inpatient claim in the baseline window.
+
+Race is white versus not white. A finer split would have put a DPP-4 cell under 11.
+
+A stabilized weight is the marginal probability of the person's treatment divided by the probability from the score. The primary analysis truncates weights at the 1st and 99th percentiles of that distribution.
+
+Before truncation, stabilized weights ranged from 0.46 to 2.42. Truncation at the 1st and 99th percentiles pulled the weights into 0.89 to 1.05.
+
+The two densities overlap. The sulfonylurea density sits a little to the left of the DPP-4 density, and both thin out in the right tail.
+
+![Propensity score overlap](../output/figure-ps-overlap.png)
+
+The largest absolute standardized mean difference was 0.14 before weighting and 0.12 after weighting. Fewer than 11 covariates had an absolute standardized mean difference above 0.1 after weighting.
+
+Insulin in the baseline window is the covariate that stays just past 0.1 after weighting. The arms were already close, so the weights did not have far to move. The dashed lines on the figure are at -0.1 and 0.1.
+
+![Covariate balance](../output/figure-love-smd.png)
+
+## Primary result
+
+The hazard ratio uses a Cox model with an Efron tie break, a robust variance from a cluster term, and the multiplier 1.96. DPP-4 initiation is the numerator.
+
+Intention to treat, stabilized inverse probability weights truncated at the 1st and 99th percentiles: hazard ratio 1.02 (95% CI 0.75 to 1.40), from 43 events in the DPP-4 arm (186 people) and 1,696 events in the sulfonylurea arm (7,396 people).
+
+The interval covers 1. On this synthetic file the primary contrast does not separate the two initiation strategies. I would not carry 1.02 into a slide about patients.
+
+At 180 days, the weighted cumulative incidence of all-cause hospitalization was 15.3% (95% CI 10.7% to 21.5%) in the DPP-4 arm and 13.9% (95% CI 13.1% to 14.7%) in the sulfonylurea arm.
+
+At 365 days, the weighted cumulative incidence of all-cause hospitalization was 23.4% (95% CI 17.6% to 30.7%) in the DPP-4 arm and 23.2% (95% CI 22.1% to 24.2%) in the sulfonylurea arm.
+
+The point estimates at one year sit on top of each other. The DPP-4 band is wide because 186 people do not pin down a curve. The band itself treats the weights as frequency weights, so it is a descriptive interval from `survival::survfit`, not a full sandwich interval for the weighted curve.
+
+![Weighted cumulative incidence](../output/figure-cumulative-incidence.png)
+
+## Sensitivities
+
+Each row uses the same all-cause hospitalization outcome unless the label says otherwise. A row is shown only when both arms have at least 11 people and at least 11 events.
+
+Intention to treat, stabilized inverse probability weights without truncation: hazard ratio 1.06 (95% CI 0.78 to 1.46), from 43 events in the DPP-4 arm (186 people) and 1,696 events in the sulfonylurea arm (7,396 people).
+
+Leaving the tails on moves the ratio from 1.02 to 1.06. The interval still covers 1. Truncation was not doing the work.
+
+Intention to treat after trimming the propensity score to the 5th percentile of the DPP-4 scores through the 95th percentile of the sulfonylurea scores, with truncated weights: hazard ratio 1.12 (95% CI 0.81 to 1.54), from 40 events in the DPP-4 arm (159 people) and 1,407 events in the sulfonylurea arm (6,171 people).
+
+Intention to treat with a 365-day washout, stabilized inverse probability weights truncated at the 1st and 99th percentiles: hazard ratio 1.06 (95% CI 0.73 to 1.54), from 29 events in the DPP-4 arm (134 people) and 1,107 events in the sulfonylurea arm (5,414 people).
+
+1:1 nearest-neighbor match on the logit propensity score, caliper 0.2 standard deviations, unweighted Cox model: hazard ratio 0.87 (95% CI 0.58 to 1.31), from 43 events in the DPP-4 arm (186 people) and 49 events in the sulfonylurea arm (186 people).
+
+Matching kept a sulfonylurea neighbor for every DPP-4 initiator in this run: both arms in that row have 186 people. The matched ratio moves to the other side of 1 and the interval still covers 1. The matched variance is robust, not paired.
+
+As treated, censoring at a 30-day grace after the days supply or on the day before a fill of the other class, with truncated weights: hazard ratio 1.56 (95% CI 0.95 to 2.58), from 16 events in the DPP-4 arm (186 people) and 482 events in the sulfonylurea arm (7,396 people).
+
+Censoring at a gap in supply leaves 16 DPP-4 events. The ratio is higher and the interval still reaches below 1. Days of supply at or below 0 were set to 30, and a single fill was capped at 90 days.
+
+Inpatient heart failure in any diagnosis position (ICD-9-CM 428), intention to treat, truncated weights: hazard ratio 1.15 (95% CI 0.69 to 1.92), from 15 events in the DPP-4 arm (186 people) and 540 events in the sulfonylurea arm (7,396 people).
+
+That is any listed 428, not a principal diagnosis. The principal-diagnosis count in the DPP-4 arm was under 11, which is why the primary outcome is all-cause hospitalization.
+
+The hip fracture negative control is not shown, because an arm had fewer than 11 events.
+
+![Hazard ratios](../output/figure-forest.png)
+
+Every interval on the forest plot covers 1. The as-treated estimate is the one that moves, and it is also the one with 16 events in the DPP-4 arm. I would show the plot as a set of specifications, not as a single number.
+
+{{< include ../output/results-fragment.md >}}
+
+## What this is not
+
+DE-SynPUF was built so people could learn the file layouts without seeing a real beneficiary. The codebook says the variables were imputed, suppressed, or coarsened, and that inferences to the Medicare population should not be made. Nothing in the hazard ratios above is a reason to start or stop a drug.
+
+The diabetes flag is not type 2 diabetes. The codebook's algorithm includes ICD-9-CM 249, 250, 357.2, 362.01, 362.02, and 366.41. Carrier and outpatient claims are not in the cohort file. Those claims are inside the annual flags, with the limits the codebook states, and they are not in the baseline utilization counts. A history of heart failure on an inpatient claim in the 180 days before the index was too sparse to enter the propensity model. Insulin use in that window is in the model, and it is the covariate that weighting did not pull inside 0.1.
+
+Coverage is a count of months. A gap in the middle of a year with 12 recorded months would still look like continuous enrollment. Follow-up for someone indexed in 2009 stops at the end of 2009 when 2010 is not a full fee-for-service year.
+
+The Kaplan-Meier band is not a robust interval for the weighted risk. The Cox interval is the one I would quote, and I would quote it as a synthetic-file result.
+
+## Reproduce
+
+From the repository root:
+
+```bash
+Rscript -e 'install.packages("renv", repos="https://cloud.r-project.org")'
+Rscript -e 'renv::restore(project="synpuf-target-trial-emulation", prompt=FALSE)'
+Rscript synpuf-target-trial-emulation/run.R
+quarto render
+```
+
+`run.R` tests the cohort rules and the estimators, downloads sample 2 and the RxNav crosswalk if they are not cached, and writes `output/`. The zips stay in `data/`. The tests do not download anything:
+
+```bash
+Rscript synpuf-target-trial-emulation/run.R test
+```
+
+Package versions from this run are in `output/sessionInfo.txt` and `output/provenance.json`.
+
+## Sources
+
+Centers for Medicare & Medicaid Services. CMS 2008-2010 Data Entrepreneurs' Synthetic Public Use File (DE-SynPUF). [Landing page](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf) and [sample 2](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-2). Codebook and data users' guide linked from those pages. Downloaded 28 November 2026.
+
+National Library of Medicine. RxNav REST API, `drugs.json` and `allhistoricalndcs.json`. [https://rxnav.nlm.nih.gov/](https://rxnav.nlm.nih.gov/).
+
+Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. American Journal of Epidemiology. 2016;183(8):758-764.
+
+Austin PC. Balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity-score matched samples. Statistics in Medicine. 2009;28(25):3083-3107.

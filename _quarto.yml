@@ -9,6 +9,8 @@ project:
     - faers-jak-tnf-signals/docs/case-study.qmd
     - seer-heme-survival-trends/docs/case-study.qmd
     - seer-heme-survival-trends/docs/protocol.qmd
+    - synpuf-target-trial-emulation/docs/case-study.qmd
+    - synpuf-target-trial-emulation/docs/protocol.qmd
 
 website:
   title: "Real-world evidence"
@@ -22,6 +24,10 @@ website:
         text: Heme trends
       - href: seer-heme-survival-trends/docs/protocol.qmd
         text: Heme plan
+      - href: synpuf-target-trial-emulation/docs/case-study.qmd
+        text: Target trial
+      - href: synpuf-target-trial-emulation/docs/protocol.qmd
+        text: Trial plan
       - href: brfss-2022-sleep-fmd/docs/protocol.qmd
         text: Protocol
       - href: brfss-2022-sleep-fmd/docs/sap.qmd
