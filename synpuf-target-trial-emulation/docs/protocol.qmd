@@ -1,0 +1,90 @@
+---
+title: "Plan: DPP-4 inhibitors versus sulfonylureas in DE-SynPUF"
+subtitle: "A new-user target trial emulation on synthetic Medicare claims"
+date: last-modified
+---
+
+This is a short plan for a comparative-effectiveness design. I am not writing it for an employer, and it is not a statement from CMS, Nebraska DHHS, UNMC, IEDCR, or any company. The case study is the note that carries the numbers, after the pipeline has run.
+
+DE-SynPUF is synthetic. The associations in it are not valid for clinical inference. The point of the study is the design, the code, and the diagnostics.
+
+## Question
+
+Among fee-for-service Medicare beneficiaries in the synthetic file who have a diabetes flag and are new users of one of two active treatments, how does the risk of a claims-defined hospitalization compare for initiators of a DPP-4 inhibitor and initiators of a sulfonylurea?
+
+SGLT2 inhibitors are the comparison many current diabetes studies use. Canagliflozin, the first SGLT2 inhibitor, was approved on 29 March 2013. This file ends in 2010, so that contrast is not available. DPP-4 inhibitors that were on the US market in the file window are sitagliptin (approved 17 October 2006) and saxagliptin (approved 31 July 2009). Linagliptin (2011) and alogliptin (2013) are outside the window. The active comparator is a second-generation sulfonylurea: glimepiride, glipizide, or glyburide, including the name glibenclamide.
+
+## Target trial and the emulation
+
+| Component | Target trial | Emulation in DE-SynPUF sample 2 |
+| --- | --- | --- |
+| Eligibility | Age 65 or older, diabetes, fee-for-service Medicare Parts A, B, and D, no Medicare Advantage, alive, and no use of either class in the prior 180 days | Same rules, using the fields the synthetic file actually has. The diabetes rule is the prior-calendar-year chronic condition flag. Coverage is 12 months of Part A, 12 months of Part B, 12 months of Part D, and 0 HMO months in the prior year and the index year. |
+| Treatment strategies | Initiate a DPP-4 inhibitor, or initiate a sulfonylurea. Metformin may continue in either arm. | A fill whose NDC maps to sitagliptin or saxagliptin, including a metformin combination, or to glimepiride, glipizide, or glyburide, including a metformin combination. A product that also contains a thiazolidinedione is in neither arm. |
+| Assignment | Randomize at initiation. | Not randomized. The emulation uses the new-user active-comparator design and a propensity score. |
+| Time zero | The date of initiation. | The date of the first fill of exactly one class between 1 January 2009 and 30 December 2010, with no fill of either class in the prior 180 days. |
+| Follow-up | Intention to treat until the outcome, death, disenrollment, or the end of the study. | From the day after the index fill until the outcome, death, the end of the last year with full fee-for-service coverage, or 31 December 2010, whichever is first. Death censors a cause-specific analysis. An admission on the death date counts as the outcome. |
+| Outcome | Hospitalization for heart failure, if the file can support it. Otherwise all-cause hospitalization. | An inpatient claim with principal ICD-9-CM 428, but only if both arms have at least 11 such events. Otherwise any inpatient admission. Counts under 11 are not shown. |
+| Causal contrast | The intention-to-treat effect of initiating a DPP-4 inhibitor rather than a sulfonylurea, on the hazard and on the cumulative incidence. | The observational analogue, after weighting or matching on baseline covariates. |
+| Analysis | Cox model and Kaplan-Meier curves, with a prespecified sensitivity set. | Stabilized inverse probability of treatment weights, truncated at the 1st and 99th percentiles, as the primary analysis. Sensitivities are listed below. |
+
+## Cohort rules
+
+The washout and the baseline utilization window are the same length. In the primary analysis that length is 180 days. A fill on the first day of the window blocks new use. The index fill itself does not.
+
+The chronic condition flags used as covariates come from the prior calendar year, so they are measured before time zero. They are annual flags, not a 180-day lookback. Utilization covariates (an inpatient stay, a heart failure diagnosis on an inpatient claim, and fills for metformin, a thiazolidinedione, or insulin) use the washout window and stop the day before the index fill.
+
+Age is completed years on the index date. Race enters the propensity model as white versus not white when a finer split would create a cell under 11. Sex is female versus male. The codebook codes are 1 for male and 2 for female, and 1 white, 2 black, 3 others, 5 Hispanic.
+
+A binary covariate is left out of the propensity model when either arm has fewer than 11 people with the flag or fewer than 11 without it. The model always includes age.
+
+## Estimators
+
+The propensity score is a logistic regression for initiating a DPP-4 inhibitor. A stabilized weight is the marginal probability of the person's treatment, divided by the probability of that treatment given the covariates. The primary analysis truncates those weights at the 1st and 99th percentiles.
+
+The hazard ratio is from a Cox model with an Efron tie break, a robust variance from a cluster term, and a 95% interval that uses 1.96 on the log scale. The weighted cumulative incidence is a Kaplan-Meier curve. Its band treats the stabilized weights as frequency weights, which is narrower than a full sandwich interval for the weighted curve. I say so on the figure.
+
+Balance is the standardized mean difference before and after weighting. A reference line is drawn at -0.1 and 0.1.
+
+## Sensitivities
+
+Each of these uses the same outcome as the primary analysis, and it is shown only when both arms have at least 11 people and at least 11 events.
+
+- The same weights without truncation.
+- Trim the cohort to propensity scores between the 5th percentile of the DPP-4 scores and the 95th percentile of the sulfonylurea scores, refit the score, and truncate the new weights. A fixed trim at 0.1 would throw out most of a rare exposure, so the trim follows the percentiles of each arm.
+- Rebuild the cohort with a 365-day washout and refit.
+- 1:1 nearest-neighbor matching on the logit of the propensity score, without replacement, with a caliper of 0.2 standard deviations of that logit. The matched Cox model is unweighted and uses a robust variance. It is not a paired variance.
+- As-treated follow-up. Days of supply at or below 0 are set to 30, and a single fill is capped at 90 days. Follow-up ends at the end of a 30-day grace after the supply runs out, or on the day before a fill of the other class, or at the intention-to-treat censor date, whichever is first.
+
+Two further contrasts use the primary cohort and the primary weights, and they are shown only when both arms have at least 11 events. One is an inpatient claim with ICD-9-CM 428 in any diagnosis position. The other is a negative control: a principal diagnosis of ICD-9-CM 820, a transcervical fracture.
+
+## Small cells
+
+No count of people under 11 is written to a table, a figure, or the case study. A step in the attrition flow whose drop is between 1 and 10 is folded into a neighboring step so the two remaining counts do not subtract to that drop. An analysis that fails the rule is described as not shown. The phrase used is "fewer than 11."
+
+## What this file cannot do
+
+The month counts do not show which days inside a year were covered. A person with 12 months is treated as covered on every day of that year. Carrier and outpatient claims are not in the cohort. The diabetes flag and the other chronic condition flags already summarize those claims for a calendar year, with the limits the codebook states: the flags were built from synthetic claims, and a user cannot always rebuild them exactly. Insulin, metformin, and thiazolidinedione use in the baseline window are covariates. Other diabetes drugs are not.
+
+Sample 2 is the sample. On 28 November 2026 the CMS page for sample 1 linked the 2010 beneficiary summary to `de1_0_2010_beneficiary_summary_file_sample_20.zip`, and the conventional sample 1 URL for that file returned HTTP 404. Sample 2's links point at sample 2.
+
+## Figures
+
+Five PNG files, drawn with ggplot2 at 300 dpi:
+
+1. Cohort attrition.
+2. Propensity score overlap.
+3. Standardized mean differences before and after weighting.
+4. Weighted cumulative incidence.
+5. A forest plot of the primary hazard ratio and the sensitivities that clear the cell-size rule.
+
+## Reproduce
+
+From the repository root:
+
+```bash
+Rscript -e 'install.packages("renv", repos="https://cloud.r-project.org")'
+Rscript -e 'renv::restore(project="synpuf-target-trial-emulation", prompt=FALSE)'
+Rscript synpuf-target-trial-emulation/run.R
+```
+
+`run.R test` does not download CMS or RxNav. Downloaded zips and the NDC cache stay in `data/`, which is gitignored. Aggregate tables and the five figures are written to `output/`.

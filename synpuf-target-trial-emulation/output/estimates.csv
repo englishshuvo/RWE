@@ -1,0 +1,8 @@
+"analysis","hazard_ratio","ci_low","ci_high","dpp4_events","dpp4_n","su_events","su_n"
+"Primary IPTW, weights truncated","1.02","0.75","1.40","43","186","1,696","7,396"
+"IPTW, weights not truncated","1.06","0.78","1.46","43","186","1,696","7,396"
+"IPTW after propensity score trimming","1.12","0.81","1.54","40","159","1,407","6,171"
+"1:1 match on the logit propensity score","0.87","0.58","1.31","43","186","49","186"
+"As treated, IPTW, weights truncated","1.56","0.95","2.58","16","186","482","7,396"
+"IPTW, 365-day washout, weights truncated","1.06","0.73","1.54","29","134","1,107","5,414"
+"Heart failure in any diagnosis position, IPTW","1.15","0.69","1.92","15","186","540","7,396"

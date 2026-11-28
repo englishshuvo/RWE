@@ -1,0 +1,19 @@
+"covariate","label","smd_before","smd_after"
+"age","Age at index",0.0698507670283448,0.0452475064167442
+"chf","Heart failure flag, prior year",0.0340148206484485,0.0272300258823183
+"ckd","Chronic kidney disease flag, prior year",0.0884896721801032,0.0611728207479624
+"cancer","Cancer flag, prior year",0.0151223635160373,0.00801593265036197
+"copd","COPD flag, prior year",-0.00574923304289917,-0.00222753145480787
+"depression","Depression flag, prior year",0.118953073585602,0.0939095201220949
+"ihd","Ischemic heart disease flag, prior year",-0.0240259084492856,-0.019313494601894
+"osteoporosis","Osteoporosis flag, prior year",0.0560099656723265,0.0347449494200649
+"ra_oa","RA or osteoarthritis flag, prior year",-0.0964168439007187,-0.0755873578598022
+"stroke","Stroke or TIA flag, prior year",-0.0457955482937429,-0.0322899637518056
+"alzheimer","Alzheimer flag, prior year",0.100960180611209,0.0788798322092707
+"female","Female",0.00507409872685822,-0.000906727353443484
+"white","White race",0.0972003273538582,0.0798489705182664
+"esrd","End-stage renal disease",-0.0863056907348955,-0.0723232654478734
+"base_hosp","Inpatient stay in the baseline window",-0.0230422352048788,-0.0272048263171297
+"base_metformin","Metformin fill in the baseline window",0.0418887264891651,0.0229658564334011
+"base_tzd","Thiazolidinedione fill in the baseline window",-0.0249066463025211,-0.025588828909295
+"base_insulin","Insulin fill in the baseline window",0.137279064558552,0.117986216318273

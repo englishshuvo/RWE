@@ -1,0 +1,83 @@
+{
+  "study": "DE-SynPUF target trial emulation, DPP-4 inhibitors versus sulfonylureas",
+  "analyst": "Dr. Rishad Ahmed, PhD in Public Health, MBA",
+  "independent_sample_work": true,
+  "employer_analysis": false,
+  "synthetic": true,
+  "clinical_inference": false,
+  "sample": 2,
+  "why_sample_2": "On 28 November 2026 the CMS Sample 1 download page linked the 2010 beneficiary summary to de1_0_2010_beneficiary_summary_file_sample_20.zip. The conventional Sample 1 2010 URL returned HTTP 404. Sample 2 links each beneficiary year, the inpatient file, and the prescription file to sample 2.",
+  "sample_1_2010_page_href": "https://www.cms.gov/research-statistics-data-and-systems/statistics-trends-and-reports/synpufs/downloads/de1_0_2010_beneficiary_summary_file_sample_20.zip",
+  "landing_page": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf",
+  "sample_page": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-2",
+  "codebook": "https://www.cms.gov/files/document/de-10-codebook.pdf-0",
+  "users_guide": "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/synpuf_dug.pdf",
+  "rxnav_drugs": "https://rxnav.nlm.nih.gov/REST/drugs.json?name=",
+  "rxnav_ndc": "https://rxnav.nlm.nih.gov/REST/rxcui/%s/allhistoricalndcs.json",
+  "ingredients": ["sitagliptin", "saxagliptin", "glimepiride", "glipizide", "glyburide", "pioglitazone", "rosiglitazone", "metformin", "insulin", "insulin glargine", "insulin lispro", "insulin aspart", "insulin detemir", "insulin glulisine", "insulin isophane"],
+  "retrieved_on": "2026-11-28",
+  "retrieved_on_long": "28 November 2026",
+  "rxnav_retrieved_on": "2026-11-28",
+  "rxnav_retrieved_on_long": "28 November 2026",
+  "files": [
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_beneficiary_summary_file_sample_2.zip",
+      "sha256": "11346550c705f2c808b4ddb031f430a236e3c630bc78e637b70ea3f3e83ea550",
+      "bytes": 3120446,
+      "key": "bene2008"
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2009_beneficiary_summary_file_sample_2.zip",
+      "sha256": "052f72cb941f3e0e85a4fcaadced020acc13997dc9137c8750a575b50e5f65b5",
+      "bytes": 3180447,
+      "key": "bene2009"
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2010_beneficiary_summary_file_sample_2.zip",
+      "sha256": "d15c592cb1b4cfb0a043ff4ef71c757dcaf1a782f7df841cc861935543c32246",
+      "bytes": 2960653,
+      "key": "bene2010"
+    },
+    {
+      "url": "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_to_2010_inpatient_claims_sample_2.zip",
+      "sha256": "718ff10f0d04850ee303efec8919e133ddac575f718fa22e255b8755b65ccf93",
+      "bytes": 4129365,
+      "key": "inpatient"
+    },
+    {
+      "url": "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_2.zip",
+      "sha256": "a6170566648b8f1e28e5745214ad1c061a4dc6b49eb0d5e0f4858ca1a3387986",
+      "bytes": 104611215,
+      "key": "pde"
+    }
+  ],
+  "crosswalk_sha256": "01af070d6421f3c5ddf60a40ede57ef6f0f2ec75333bc41d2b47fa374611f049",
+  "ndc_class_counts": {
+    "dpp4": 324,
+    "insulin": 529,
+    "metformin": 5222,
+    "su": 5480,
+    "tzd": 1197,
+    "tzd_su": 43
+  },
+  "outcome": "hosp",
+  "outcome_noun": "all-cause hospitalization",
+  "used_fallback": true,
+  "covariates": ["age", "chf", "ckd", "cancer", "copd", "depression", "ihd", "osteoporosis", "ra_oa", "stroke", "alzheimer", "female", "white", "esrd", "base_hosp", "base_metformin", "base_tzd", "base_insulin"],
+  "covariates_left_out": "base_hf",
+  "ps_converged": true,
+  "washout_days": 180,
+  "grace_days": 30,
+  "caliper_sd": 0.2,
+  "weight_probs": [0.01, 0.99],
+  "trim_treated_quantile": 0.05,
+  "trim_control_quantile": 0.95,
+  "r_version": "4.3.3",
+  "packages": {
+    "data.table": "1.18.6.1",
+    "ggplot2": "4.0.4",
+    "jsonlite": "2.0.0",
+    "survival": "3.8.13"
+  },
+  "method": ["DE-SynPUF is synthetic. The hazard ratios are a check that the design runs. They are not effects in Medicare patients.", "Exposure is a new fill of sitagliptin or saxagliptin, including metformin combinations, versus a new fill of glimepiride, glipizide, or glyburide, including metformin combinations. A thiazolidinedione combination is in neither arm.", "SGLT2 inhibitors are not in the contrast. Canagliflozin was approved on 29 March 2013, after this file ends. Linagliptin (2011) and alogliptin (2013) are outside the file as well.", "New use requires no fill of either exposure class in the prior 180 days. The 365-day washout is a sensitivity.", "Eligibility also requires the prior-year chronic condition diabetes flag, 12 months of Part A, 12 months of Part B, 12 months of Part D, and 0 HMO months in the prior year and the index year, age 65 or older, and being alive on the index date.", "The diabetes flag is the annual CCW indicator. It is not limited to type 2 diabetes. The codebook lists ICD-9-CM 249, 250, 357.2, 362.01, 362.02, and 366.41.", "Follow-up is intention to treat from the day after the index fill until the outcome, death, the end of the last fully enrolled year, or 31 December 2010. Death censors the cause-specific analysis. An admission on the death date counts.", "As-treated follow-up adds censoring at the end of a 30-day grace after the days supply, capped at 90 days per fill, or on the day before a fill of the other class.", "The propensity score is a logistic model. Binary covariates enter only when both arms have at least 11 people with the flag and 11 without it. Stabilized weights are truncated at the 1st and 99th percentiles in the primary analysis.", "The Cox interval uses the robust variance from a cluster term and the multiplier 1.96. The Kaplan-Meier band treats the weights as frequency weights.", "A count of people under 11 is not written. Principal-diagnosis heart failure is the outcome only when both arms have at least 11 events. Otherwise the outcome is all-cause hospitalization."]
+}
