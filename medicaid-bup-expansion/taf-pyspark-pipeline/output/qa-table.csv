@@ -1,0 +1,11 @@
+check,note,value
+de_rows,Demographic-eligibility rows,48000
+ot_rows,Other-services claim rows,202
+rx_rows,Pharmacy claim rows,5963
+de_beneficiaries,Distinct MSIS_ID in DE,4000
+rx_duplicate_claim_ids,Pharmacy claim IDs that appear more than once,1
+ot_duplicate_claim_ids,Other-services claim IDs that appear more than once,0
+beneficiaries_with_enrollment_gap,Enrolled in fewer than 12 months,468
+ot_invalid_diagnosis,Other-services rows whose first diagnosis is not an ICD-10-CM pattern,1
+rx_invalid_ndc,Pharmacy rows whose NDC is not 11 digits,0
+rx_claims_without_enrollment,Pharmacy claims for IDs with no enrolled month,0

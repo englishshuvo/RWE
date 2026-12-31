@@ -1,0 +1,252 @@
+{
+  "study": "Medicaid expansion and buprenorphine for opioid use disorder",
+  "analyst": "Dr. Rishad Ahmed, PhD in Public Health, MBA",
+  "independent_sample_work": true,
+  "employer_analysis": false,
+  "speaks_for_company": false,
+  "sdud_faq": "https://www.medicaid.gov/medicaid/prescription-drugs/state-drug-utilization-data/state-drug-utilization-data-faq/index.html",
+  "kff_expansion": "https://www.kff.org/affordable-care-act/state-indicator/state-activity-around-expanding-medicaid-under-the-affordable-care-act/",
+  "mbes_url": "https://download.medicaid.gov/data/medicaid-enrollment-new-adult-group-02052026.csv",
+  "pi_url": "https://download.medicaid.gov/data/pi-dataset-december-2026-release.csv",
+  "census_2010_url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv",
+  "census_2020_url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+  "ndc_url": "https://www.accessdata.fda.gov/cder/ndctext.zip",
+  "year_start": 2010,
+  "year_end": 2025,
+  "product_name_truncated_to_10": true,
+  "xx_rows_dropped": 10325,
+  "oud_rows": 141297,
+  "pain_rows_excluded": 50198,
+  "fda_matched_oud_rows": 119367,
+  "small_cell_rule": "A prescription count under 11 is not written. CMS already suppresses SDUD cells under 11.",
+  "enrollment_note": "CMS monthly Medicaid enrollment is not a continuous public series from 2010. MBES starts in January 2014. The February 2026 MBES file ends in June 2025, so 2025 enrollment uses the CMS performance-indicator file. The causal model that needs a pre-2014 period uses Census population.",
+  "fetch_log": [
+    {
+      "year": 2010,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2010.csv",
+      "http_status": 200,
+      "sha256_full_file": "1f44c1e5520d6822d1bc0744d71fbdb860a44ce9f3892511eb4828564ba77cb2",
+      "rows_read": 3181238,
+      "rows_kept": 1826,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2010.csv",
+      "started_at": "2026-12-31T00:20:38Z",
+      "finished_at": "2026-12-31T00:20:47Z",
+      "seconds": 9.6
+    },
+    {
+      "year": 2011,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2011.csv",
+      "http_status": 200,
+      "sha256_full_file": "93667fb84c4f5590be3ee769adad7caeba54043635a0849f0544e0c73f905b25",
+      "rows_read": 3572317,
+      "rows_kept": 3256,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2011.csv",
+      "started_at": "2026-12-31T00:20:47Z",
+      "finished_at": "2026-12-31T00:20:57Z",
+      "seconds": 10.3
+    },
+    {
+      "year": 2012,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2012.csv",
+      "http_status": 200,
+      "sha256_full_file": "f44dffa896c3d2d736595032bec88a83f8de015a87693398bd813845b962fef9",
+      "rows_read": 3919847,
+      "rows_kept": 3735,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2012.csv",
+      "started_at": "2026-12-31T00:20:57Z",
+      "finished_at": "2026-12-31T00:21:09Z",
+      "seconds": 11.8
+    },
+    {
+      "year": 2013,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2013.csv",
+      "http_status": 200,
+      "sha256_full_file": "3ad549cf1141d5525e39d85bf3673117508fc1bce17dd066eb052aed817a2d9d",
+      "rows_read": 4132879,
+      "rows_kept": 4960,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2013.csv",
+      "started_at": "2026-12-31T00:21:09Z",
+      "finished_at": "2026-12-31T00:21:22Z",
+      "seconds": 12.5
+    },
+    {
+      "year": 2014,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2014.csv",
+      "http_status": 200,
+      "sha256_full_file": "32c435fbc1eced4d2e79e5939f270e6b9291dde13a8c842cce6f1e48681d25e5",
+      "rows_read": 4322084,
+      "rows_kept": 5531,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2014.csv",
+      "started_at": "2026-12-31T00:21:22Z",
+      "finished_at": "2026-12-31T00:21:34Z",
+      "seconds": 12.4
+    },
+    {
+      "year": 2015,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2015.csv",
+      "http_status": 200,
+      "sha256_full_file": "35f80c633adf646fb851ddfcc63196a69cedcf877661af4929cf20f1b2376f6a",
+      "rows_read": 4561012,
+      "rows_kept": 7482,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2015.csv",
+      "started_at": "2026-12-31T00:21:34Z",
+      "finished_at": "2026-12-31T00:21:47Z",
+      "seconds": 13
+    },
+    {
+      "year": 2016,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2016.csv",
+      "http_status": 200,
+      "sha256_full_file": "88d8e166dccbfed73bc15226407fc414aaa5aeb214e3196c9d3441399da05ff7",
+      "rows_read": 4707527,
+      "rows_kept": 9366,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2016.csv",
+      "started_at": "2026-12-31T00:21:47Z",
+      "finished_at": "2026-12-31T00:22:01Z",
+      "seconds": 13.6
+    },
+    {
+      "year": 2017,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2017.csv",
+      "http_status": 200,
+      "sha256_full_file": "5b913c4edb0f595a7589731d9ed58fda93d3f6b0715389692babc7d5d11ef5f4",
+      "rows_read": 4811398,
+      "rows_kept": 11119,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2017.csv",
+      "started_at": "2026-12-31T00:22:01Z",
+      "finished_at": "2026-12-31T00:22:14Z",
+      "seconds": 13.6
+    },
+    {
+      "year": 2018,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2018.csv",
+      "http_status": 200,
+      "sha256_full_file": "443da6ec1ffac5c0192b9e4d680f8d92cd09e3720fddb678ea52bee2b8345596",
+      "rows_read": 4894738,
+      "rows_kept": 13522,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2018.csv",
+      "started_at": "2026-12-31T00:22:14Z",
+      "finished_at": "2026-12-31T00:22:28Z",
+      "seconds": 14
+    },
+    {
+      "year": 2019,
+      "url": "https://download.medicaid.gov/data/StateDrugUtilizationData-2019.csv",
+      "http_status": 200,
+      "sha256_full_file": "5861fb6f6a7a5a1f0b2c0fc4e57874d86ae98edf0199a15cca6fb9958ef9d0ca",
+      "rows_read": 4983002,
+      "rows_kept": 17146,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2019.csv",
+      "started_at": "2026-12-31T00:22:28Z",
+      "finished_at": "2026-12-31T00:22:42Z",
+      "seconds": 14.3
+    },
+    {
+      "year": 2020,
+      "url": "https://download.medicaid.gov/data/sdud2020_updatedJuly2026.csv",
+      "http_status": 200,
+      "sha256_full_file": "0b98d7073cda33f141aef7d2f82c547af689e4ce73e01d6fb858e6c95dee444d",
+      "rows_read": 4934701,
+      "rows_kept": 18056,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2020.csv",
+      "started_at": "2026-12-31T00:22:42Z",
+      "finished_at": "2026-12-31T00:22:58Z",
+      "seconds": 15.2
+    },
+    {
+      "year": 2021,
+      "url": "https://download.medicaid.gov/data/sdud2021_updated11242026.csv",
+      "http_status": 200,
+      "sha256_full_file": "c879ba5fdca4eef65f19e5e3290005a0d350bdba7efe1c8ce4a5121b4be33a01",
+      "rows_read": 5059064,
+      "rows_kept": 18495,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2021.csv",
+      "started_at": "2026-12-31T00:22:58Z",
+      "finished_at": "2026-12-31T00:23:12Z",
+      "seconds": 14.5
+    },
+    {
+      "year": 2022,
+      "url": "https://download.medicaid.gov/data/sdud2022_updated11242026.csv",
+      "http_status": 200,
+      "sha256_full_file": "cfbea93d806615d544cd6c8f6d31b6f8bc952917557624e0a651ed0403abf3ab",
+      "rows_read": 5191574,
+      "rows_kept": 20028,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2022.csv",
+      "started_at": "2026-12-31T00:23:12Z",
+      "finished_at": "2026-12-31T00:23:27Z",
+      "seconds": 15
+    },
+    {
+      "year": 2023,
+      "url": "https://download.medicaid.gov/data/sdud2023_updated11242026.csv",
+      "http_status": 200,
+      "sha256_full_file": "14f65d84fd304a09d79dd8f78118e68b7ad88dcd3fb1337838b63e434e267e1b",
+      "rows_read": 5329355,
+      "rows_kept": 20794,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2023.csv",
+      "started_at": "2026-12-31T00:23:27Z",
+      "finished_at": "2026-12-31T00:23:43Z",
+      "seconds": 15.4
+    },
+    {
+      "year": 2024,
+      "url": "https://download.medicaid.gov/data/sdud2024_updated11242026.csv",
+      "http_status": 200,
+      "sha256_full_file": "146f53f22a5f4b5187e40bec8b58814c7c11e3d0bf7e309ee4602e41cea37d0a",
+      "rows_read": 5313182,
+      "rows_kept": 23012,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2024.csv",
+      "started_at": "2026-12-31T00:23:43Z",
+      "finished_at": "2026-12-31T00:23:58Z",
+      "seconds": 15.5
+    },
+    {
+      "year": 2025,
+      "url": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+      "http_status": 200,
+      "sha256_full_file": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a",
+      "rows_read": 5322430,
+      "rows_kept": 23713,
+      "extract_path": "/agent/repos/RWE/medicaid-bup-expansion/data/sdud/sdud-bup-2025.csv",
+      "started_at": "2026-12-31T00:23:58Z",
+      "finished_at": "2026-12-31T00:24:14Z",
+      "seconds": 15.6
+    }
+  ],
+  "estimates": {
+    "cs_pop": {
+      "att": 637.4004,
+      "se": 137.089,
+      "low": 368.706,
+      "high": 906.0948
+    },
+    "cs_enr": {
+      "att": 22.3492,
+      "se": 6.7229,
+      "low": 9.1723,
+      "high": 35.5261
+    },
+    "twfe_pop": {
+      "att": 524.6626,
+      "se": 104.0262,
+      "low": 320.7713,
+      "high": 728.554,
+      "n": 3264
+    },
+    "nebraska": {
+      "ne_pre": 28.968,
+      "ne_post": 91.5663,
+      "cmp_pre": 137.0836,
+      "cmp_post": 225.2421,
+      "did": -25.5601
+    }
+  },
+  "r_version": "4.3.3",
+  "packages": {
+    "did": "2.5.1",
+    "fixest": "0.14.2",
+    "bacondecomp": "0.1.1",
+    "ggplot2": "4.0.5"
+  }
+}

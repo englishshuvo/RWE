@@ -1,0 +1,54 @@
+---
+title: "Plan: Medicaid expansion and buprenorphine"
+subtitle: "Public CMS State Drug Utilization Data, 2010 to 2025"
+date: last-modified
+---
+
+This is a short plan for an aggregate policy study. I am not writing it for an employer, and it is not a statement from CMS, Nebraska DHHS, or any company. The case study is the note that carries the numbers, after the pipeline has run.
+
+## Question
+
+Did ACA Medicaid expansion increase Medicaid-reimbursed buprenorphine for opioid use disorder?
+
+## Source
+
+CMS State Drug Utilization Data, yearly files on data.medicaid.gov, 2010 through the latest full year. Each row is state, quarter, NDC, and utilization type. National XX rows are dropped.
+
+Product Name is truncated to 10 characters. Generic buprenorphine therefore appears as BUPRENORPH and similar strings. The extract keeps any name containing BUPREN, SUBOXONE, ZUBSOLV, BUNAVAIL, SUBLOCADE, BRIXADI, SUBUTEX, BUTRANS, BELBUCA, or PROBUPHINE.
+
+Pain products are excluded: Butrans, Belbuca, Buprenex, transdermal patches, and intramuscular or intravenous injections. The exclusion list is written to `output/product-audit.csv`.
+
+CMS suppresses cells with fewer than 11 prescriptions. Those rows stay in the extract with blank counts. They are not imputed. A published count under 11 is not written.
+
+## Denominators
+
+Census state population covers 2010-2025 and is the denominator for the main staggered model, because that model needs years before 2014.
+
+CMS MBES monthly Medicaid enrollment starts in January 2014. The February 2026 MBES file ends in June 2025. For 2025 the study uses updated monthly Medicaid enrollment from the CMS performance-indicator file. Enrollment rates are reported from 2014. An enrollment-based staggered model is limited to expansions from 2015 onward, so those states have an enrollment pre-period.
+
+## Expansion dates
+
+KFF implementation dates, table dated November 2026. Nebraska expanded on 1 October 2020. Never-expanded states are the controls. Early partial expansions in 2010 and 2011 are recorded and handled in a sensitivity that drops those six jurisdictions.
+
+## Estimators
+
+Callaway and Sant'Anna group-time ATT, event-study aggregation, and a TWFE contrast. Goodman-Bacon weights are reported for the annual TWFE. Standard errors are clustered by state. The bootstrap seed is 20261007.
+
+## Figures
+
+1. Trend lines for expansion and never-expanded states.
+2. State choropleth small multiples.
+3. Event-study plot.
+4. Nebraska spotlight.
+5. Spending per prescription and formulation mix.
+6. One-page visual summary.
+7. Interactive state map.
+
+## Reproduce
+
+From the repository root:
+
+```bash
+Rscript -e 'renv::restore(project="medicaid-bup-expansion", prompt=FALSE)'
+Rscript medicaid-bup-expansion/run.R
+```
