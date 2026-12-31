@@ -1,0 +1,158 @@
+"year","quarter","formulation","prescriptions"
+2011,1,"Film",73706
+2012,1,"Film",175162
+2013,1,"Film",313500
+2014,1,"Film",365265
+2015,1,"Film",445884
+2016,1,"Film",681292
+2017,1,"Film",809268
+2018,1,"Film",913064
+2019,1,"Film",1065188
+2020,1,"Film",1172233
+2021,1,"Film",1364802
+2022,1,"Film",1343895
+2023,1,"Film",1310831
+2024,1,"Film",1222286
+2025,1,"Film",1135854
+2011,2,"Film",108936
+2012,2,"Film",202441
+2013,2,"Film",339960
+2014,2,"Film",412389
+2015,2,"Film",518408
+2016,2,"Film",690304
+2017,2,"Film",841371
+2018,2,"Film",947309
+2019,2,"Film",1049165
+2020,2,"Film",1247333
+2021,2,"Film",1333969
+2022,2,"Film",1377839
+2023,2,"Film",1333584
+2024,2,"Film",1233588
+2025,2,"Film",1137839
+2010,3,"Film",215
+2011,3,"Film",127524
+2012,3,"Film",228865
+2013,3,"Film",338121
+2014,3,"Film",442729
+2015,3,"Film",543286
+2016,3,"Film",692434
+2017,3,"Film",759967
+2018,3,"Film",971772
+2019,3,"Film",1046144
+2020,3,"Film",1379203
+2021,3,"Film",1425926
+2022,3,"Film",1355833
+2023,3,"Film",1259396
+2024,3,"Film",1236126
+2025,3,"Film",1144228
+2010,4,"Film",28197
+2011,4,"Film",158184
+2012,4,"Film",262646
+2013,4,"Film",345279
+2014,4,"Film",444593
+2015,4,"Film",573099
+2016,4,"Film",768803
+2017,4,"Film",862564
+2018,4,"Film",1031348
+2019,4,"Film",1073962
+2020,4,"Film",1387096
+2021,4,"Film",1352791
+2022,4,"Film",1364434
+2023,4,"Film",1215284
+2024,4,"Film",1195716
+2025,4,"Film",1118553
+2019,1,"Long-acting injectable",4372
+2020,1,"Long-acting injectable",12799
+2021,1,"Long-acting injectable",21500
+2022,1,"Long-acting injectable",32191
+2023,1,"Long-acting injectable",64862
+2024,1,"Long-acting injectable",76714
+2025,1,"Long-acting injectable",113283
+2018,2,"Long-acting injectable",238
+2019,2,"Long-acting injectable",6250
+2020,2,"Long-acting injectable",14186
+2021,2,"Long-acting injectable",26893
+2022,2,"Long-acting injectable",39261
+2023,2,"Long-acting injectable",68932
+2024,2,"Long-acting injectable",82064
+2025,2,"Long-acting injectable",121306
+2018,3,"Long-acting injectable",1059
+2019,3,"Long-acting injectable",7588
+2020,3,"Long-acting injectable",16738
+2021,3,"Long-acting injectable",31429
+2022,3,"Long-acting injectable",43277
+2023,3,"Long-acting injectable",66290
+2024,3,"Long-acting injectable",99462
+2025,3,"Long-acting injectable",127939
+2018,4,"Long-acting injectable",2693
+2019,4,"Long-acting injectable",8945
+2020,4,"Long-acting injectable",19552
+2021,4,"Long-acting injectable",35511
+2022,4,"Long-acting injectable",54575
+2023,4,"Long-acting injectable",70835
+2024,4,"Long-acting injectable",112551
+2025,4,"Long-acting injectable",133924
+2010,1,"Tablet",168270
+2011,1,"Tablet",232172
+2012,1,"Tablet",179326
+2013,1,"Tablet",114223
+2014,1,"Tablet",111839
+2015,1,"Tablet",205775
+2016,1,"Tablet",279950
+2017,1,"Tablet",350955
+2018,1,"Tablet",624793
+2019,1,"Tablet",748087
+2020,1,"Tablet",956799
+2021,1,"Tablet",853226
+2022,1,"Tablet",901883
+2023,1,"Tablet",764870
+2024,1,"Tablet",810785
+2025,1,"Tablet",796717
+2010,2,"Tablet",240832
+2011,2,"Tablet",216846
+2012,2,"Tablet",178515
+2013,2,"Tablet",105682
+2014,2,"Tablet",152428
+2015,2,"Tablet",215687
+2016,2,"Tablet",270782
+2017,2,"Tablet",519049
+2018,2,"Tablet",680714
+2019,2,"Tablet",910238
+2020,2,"Tablet",847696
+2021,2,"Tablet",895533
+2022,2,"Tablet",904084
+2023,2,"Tablet",903220
+2024,2,"Tablet",800643
+2025,2,"Tablet",826364
+2010,3,"Tablet",269262
+2011,3,"Tablet",189591
+2012,3,"Tablet",159613
+2013,3,"Tablet",109500
+2014,3,"Tablet",185196
+2015,3,"Tablet",219286
+2016,3,"Tablet",314770
+2017,3,"Tablet",550409
+2018,3,"Tablet",736682
+2019,3,"Tablet",949135
+2020,3,"Tablet",882166
+2021,3,"Tablet",883373
+2022,3,"Tablet",920896
+2023,3,"Tablet",743836
+2024,3,"Tablet",751133
+2025,3,"Tablet",835555
+2010,4,"Tablet",246618
+2011,4,"Tablet",209599
+2012,4,"Tablet",142640
+2013,4,"Tablet",106764
+2014,4,"Tablet",201616
+2015,4,"Tablet",238836
+2016,4,"Tablet",376164
+2017,4,"Tablet",589169
+2018,4,"Tablet",752826
+2019,4,"Tablet",921933
+2020,4,"Tablet",928313
+2021,4,"Tablet",839003
+2022,4,"Tablet",891555
+2023,4,"Tablet",766518
+2024,4,"Tablet",794238
+2025,4,"Tablet",821775

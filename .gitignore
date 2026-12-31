@@ -11,6 +11,12 @@ brfss-2022-sleep-fmd/data/
 faers-jak-tnf-signals/data/
 seer-heme-survival-trends/data/
 synpuf-target-trial-emulation/data/
+medicaid-bup-expansion/data/
+medicaid-bup-expansion/taf-pyspark-pipeline/data/
+medicaid-bup-expansion/output/figure-choropleth-interactive_files/
+spark-warehouse/
+metastore_db/
+derby.log
 *.xpt
 *.XPT
 *.rds
@@ -27,3 +33,5 @@ _site/
 
 /.quarto/
 **/*.quarto_ipynb
+
+medicaid-bup-expansion/taf-pyspark-pipeline/output/qa_table_spark/
